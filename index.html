@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Jar</title>
+    <style>
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a0b2e 0%, #4a148c 100%);
+           
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        
+        .petals {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: url('https://www.freepnglogos.com/uploads/rose-petals/rose-petals-falling-talas-rosas-vermelhas-png-quero-imagem-3.png');
+        
+            animation: falling 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes falling {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        
+        .jar-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            cursor: pointer;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+
+        .jar-container:hover {
+            transform: scale(1.05);
+        }
+
+        .jar {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px 20px 40px 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(4px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        
+        .lid {
+            position: absolute;
+            top: -21px;
+            left: -14px;
+            width: 330px;
+            height: 40px;
+            background: #4a2c2c;
+           
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            z-index: 12;
+
+            .lid.open {
+                transform: rotate(-20deg) translateY(-30PX);
+
+            }
+        }
+
+
+        
+        .paper-in-jar {
+            width: 200px;
+            height: 50px;
+            position: absolute;
+            bottom: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s;
+        }
+
+       
+        .sticker {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            opacity: 0.8;
+            z-index: 11;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.5));
+        }
+
+       .sticker-corinthians {
+    top: 60px;
+    left: 20px;
+    transform: rotate(-10deg);
+    width: 80px; /* tamanho da imagem */
+    height: 80px;
+    background-image: url('https://logodownload.org/wp-content/uploads/2016/11/corinthians-logo-0.png'); /* coloque o nome do arquivo */
+    background-size: cover; /* faz preencher sem distorcer */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.sticker-raptors {
+    bottom: 40px;
+    right: 20px;
+    transform: rotate(15deg);
+    width: 80px;
+    height: 80px;
+    background-image: url('https://logos-world.net/wp-content/uploads/2020/07/Toronto-Raptors-Logo.png'); /* coloque o nome do arquivo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+       
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .card {
+            width: 300px;
+            min-height: 200px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            color: #333;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            
+            transform: rotateY(90deg);
+        
+            transition: transform 0.6s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 4px solid #b8860b;
+            
+        }
+
+        .modal-overlay.active .card {
+            transform: rotateY(0deg);
+          
+        }
+
+        .note-category {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .note-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-keep {
+            background: #350252;
+            color: white;
+        }
+
+       
+        .btn-return {
+            background: #4a148c;
+            color: white;
+        }
+
+        /* Roxo */
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* Instrução */
+        .instruction {
+            position: absolute;
+            bottom: 50px;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="petals"></div>
+
+    <div class="jar-container" onclick="openJar()">
+        <div class="lid"></div>
+        <div class="sticker sticker-corinthians">CP</div>
+        <div class="sticker sticker-raptors">TR</div>
+        <div class="jar" id="jar-content">
+        </div>
+    </div>
+
+    <div class="instruction">Clique no potinho!☝🏻</div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="card" id="card">
+            <div class="note-category" id="note-category">TEMA</div>
+            <div class="note-text" id="note-text">Mensagem aqui...</div>
+            <div class="buttons">
+                <button class="btn-return" onclick="returnToJar()">Devolver ao Pote ↩</button>
+                <button class="btn-keep" onclick="keepNote()">Guardar 💜
+
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const database = [
+            { id: 1, text: "eu amo seu sorriso.", category: "coisas que amo em ti", color: "#ffcdd2" }, // Rosa
+            { id: 2, text: "quero assistir um jogo do Raptors contigo (e provavelmente não entender nada.)", category: "coisas que quero fazer contigo", color: "#e1bee7" }, // Roxo Claro
+            { id: 3, text: "amo sua paixão pelas coisas que gosta.", category: "coisas que amo em ti", color: "#ffcdd2" }, // Amarelo
+            { id: 4, text: "quero viajar de carro pro meio do mato.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 5, text: "amo o jeito com que preza pela integridade das mulheres.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 7, text: "quero te acompanhar num jogo do grandioso Sport Club Corinthians Paulista.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 8, text: "amo o jeito que teu abraço parece lar.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 9, text: "quero aprender alguma receita contigo, principalmente de doce.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 10, text: "amo quando você fica timido e muda de cor.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 11, text: "quero te dar um buque de rosas vermelhas.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 12, text: "amo o teu carater, que ma apaixona por ti violentamente.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 13, text: "quero beijar cada linha do teu corpo como se te desenhasse pela primeira vez.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 14, text: "amo teu jeito bobo, até meio ridiculo.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 15, text: "quero assistir muitos filmes com você, enrolados na coberta.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 16, text: "amo quando você lembra de detalhes sobre mim.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 17, text: "quero adotar uma lontra e um coelho com você", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 18, text: "amo teu cheirinho (homem mais cheiroiso do mundo todo).", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 19, text: "quero dançar contigo no escuro, tocando CAS baixinho no fundo.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 20, text: "amo o jeito que você me olha.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 21, text: "quero te assistir ser feliz.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 22, text: "amo sua voz.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 23, text: "quero viajar para outro país e nos perder pelas ruas.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 24, text: "amo o quanto você é inteligente e questionador.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 25, text: "quero planejar datas especiais só nossas.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 26, text: "amo a maneira natural com que você me faz rir.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 27, text: "quero perder o medo de algo, segurando a sua mão.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 28, text: "amo tua sensibilidade discreta.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 29, text: "quero me apaixonar pelo o que você também ama.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 30, text: "eu definitivamente amo seus olhos.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 31, text: "quero conhecer seus defeitos e não ser inimiga deles.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 32, text: "amo tua sagacidade, APESAR DE você usar ela pra escapar das suas bobisses.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 33, text: "quero ter a chance de te amar.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 34, text: "amo tua risada que me desmonta.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 35, text: "quero deitar a cabeça no teu peito e pegar no sono ouvindo sua voz.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 36, text: "amo quando você parece confiar em mim pra ser genuino", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 37, text: "quero, acredito que acima de tudo, continuar me apaixonando por você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 38, text: "amo a sensação e o gosto do teu beijo.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 39, text: "quero comer sua comida E que você coma a minha.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 40, text: "amo quando você se ejpolga falando sobre o que gosta.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 41, text: "quero fazer um album de fotos que não-mostrem-seu-rosto, pra que eu possa sorrir vendo nós dois juntos.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 42, text: "amo quando você é fofo sem tentar.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 43, text: "quero te apresentar as pessoas que amo.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 44, text: "amo o cuidado que tem pelas pessoas que gosta, em especial sua familia.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 45, text: "quero te deixar me ensinar tudo sobre todos os seus universos favoritos.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 46, text: "(amo quando diz que sou sua mulher).", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 47, text: "quero desaparecer com você um final de semana aleatorio.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 48, text: "amo tuas mãos segurando as minhas.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 49, text: "quero ir ao cinema contigo.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 50, text: "amo o jeito que você se encaixa em mim e as horas passam como minutos quando estamos juntos.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 51, text: "quero vestir pijamas combinando da hello kitty com você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 52, text: "amo tua força e determinação.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 53, text: "quero te obrigar a combinar roupa comigo.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 54, text: "amo tua insistencia carinhosa.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 55, text: "quero fazer skincare com você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 56, text: "amo quando você ri de algo bobo comigo.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 57, text: "quero entrar numa livraria contigo e te deixar escolher um livro pra mim.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 58, text: "amo a maneira que você demonstra o que quer", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 59, text: "quero fazer uma noite de jogos com você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 60, text: "amo teu senso de estilo.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 61, text: "quero cuidar de um cacto com você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 62, text: "amo teu autocuidado.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 63, text: "quero te acompanhar e ser uma das primeiras pessoas a ouvir os hits enjaulados do tory preso lanez.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 64, text: "amo quando fala comigo sobre nossos futuros filhos.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 65, text: "quero criar novas tradições só nossas.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 66, text: "amo como você parece ter um mapa do meu corpo, que você mesmo criou.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 67, text: "quero fazer teu corpo ter vicio do meu.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 68, text: "amo que você existe do jeitinho que é.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 69, text: "quero colocar a tua beleza nas linhas das minhas poesias e fazer da tua genealidade minhas estrofes.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 70, text: "Eu amo quando você fica com vergonha e ri.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 71, text: "quero invadir algum lugar contigo.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 72, text: "Eu amo teu cuidado sem precisar provar nada.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 73, text: "quero te assistir jogar basquete e torcer como tiete (sou sua cheerleader).", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 74, text: "amo tua sinceridade.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 75, text: "quero fazer filhos contigo 😝.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 76, text: "amo como você se rende a mim (do mesmo jeito que eu a você).", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 77, text: "quero sentar no seu colo e dizer tudo o que acho lindo em você olhano nos teus olhos.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 78, text: "amo teu carinho.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 79, text: "quero dividir um sorvete contigo no calor.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 80, text: "amo teu senso de justiça.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 81, text: "quero ler no seu colo enquanto você joga.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 82, text: "amo como você se envolve no que eu gosto.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 83, text: "quero que possamos sorrir aleatoriamento por amar e sentir que somos amados.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 84, text: "amo como você se dispõe a me ouvir.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 85, text: "quero te ensinar a tirar cartas.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 86, text: "amo quando me manda algo que te faz lembrar de mim", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 87, text: "quero fazer um piquenique com você e deitar na grama segurando sua mão.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 88, text: "amo como você me mantem colada em ti quando estamos juntos.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 89, text: "quero dividir um dia comum, mas que contigo fica especial.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 90, text: "amo seu calor.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 91, text: "quero te levar a um lugar importante pra mim.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 92, text: "amo a doçura que existe nos teus sentimentos.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 93, text: "quero ficar contigo observando as estrelas, o céu, a chuva.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 94, text: "eu amo quando você segura meu rosto com carinho.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 95, text: "quero te deicar a minha playlist com 365 músicas de amor.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 96, text: "amo o jeito que você existe no meu coração.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 97, text: "quero ividir sonhos, planos e medos.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 98, text: "amo teu jeito protetor.", category: "coisas que amo em ti", color: "#ffcdd2" },
+            { id: 99, text: "Quero te dar um abraço que cura o dia.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+            { id: 100, text: "eu amo me apaixonar pelos teus detalhes e não me decepcionar pelas tuas falhas.", category: "coisas que amo em ti", color: "#ffcdd2" },
+             { id: 101, text: "quero cantar uma música especial pra você.", category: "coisas que quero fazer contigo", color: "#e1bee7" },
+
+
+            
+        ];
+
+       
+        let jarNotes = [...database];
+        let currentNote = null;
+
+        const jarContent = document.getElementById('jar-content');
+        const modal = document.getElementById('modal');
+        const card = document.getElementById('card');
+        const textEl = document.getElementById('note-text');
+        const catEl = document.getElementById('note-category');
+
+       
+        function fillJarVisuals() {
+            jarContent.innerHTML = '';
+            const visualCount = Math.min(jarNotes.length, 30);
+
+            for (let i = 0; i < visualCount; i++) {
+                const paper = document.createElement('div');
+                paper.classList.add('paper-in-jar');
+                paper.style.left = Math.random() * 140 + 'px';
+                paper.style.bottom = Math.random() * 100 + 'px';
+                paper.style.transform = `rotate(${Math.random() * 360}deg)`;
+                const colors = ['#ffcdd2', '#e1bee7'];
+                paper.style.background = colors[Math.floor(Math.random() * colors.length)];
+                jarContent.appendChild(paper);
+            }
+        }
+
+        
+        function openJar() {
+            if (jarNotes.length === 0) {
+                alert("O pote está vazio! Mas meu carinho por você é infinito.");
+                return;
+            }
+
+            
+            const randomIndex = Math.floor(Math.random() * jarNotes.length);
+            currentNote = jarNotes[randomIndex];
+
+         
+            textEl.innerText = currentNote.text;
+            catEl.innerText = currentNote.category;
+            card.style.backgroundColor = currentNote.color;
+
+            
+            modal.classList.add('active');
+        }
+
+        function returnToJar() {
+            modal.classList.remove('active');
+            currentNote = null;
+            
+        }
+
+        
+        function keepNote() {
+           
+            jarNotes = jarNotes.filter(n => n.id !== currentNote.id);
+            modal.classList.remove('active');
+            fillJarVisuals(); 
+
+            
+            if (jarNotes.length < 5) {
+                alert("O pote está quase vazio! Escrever novas paginas da nossa historia.");
+            }
+        }
+
+        // Inicializa
+        fillJarVisuals();
+
+    </script>
+</body>
+
+</html>
